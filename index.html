@@ -8,7 +8,7 @@
 <style>
 :root{
   --navy:#14233f; --ink:#1c2740; --muted:#6b7a99; --line:#d9dfe9; --bg:#f4f6fa;
-  --red:#b9403f; --amber:#b8782a; --blue:#3f6c8f; --ok:#2f7d5b;
+  --red:#b9403f; --gray:#6d5a8f; --amber:#b8782a; --blue:#3f6c8f; --ok:#2f7d5b;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.6}
@@ -30,6 +30,7 @@ mark{background:#ffe58f;color:inherit;border-radius:2px;padding:0 1px}
 .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
 .chip[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
 .dot{width:10px;height:10px;border-radius:2px;display:inline-block}
+.d-u{background:var(--gray)}
 .d-r{background:var(--red)}.d-o{background:var(--amber)}.d-b{background:var(--blue)}
 .toggle{font-size:14px;color:var(--muted);display:flex;align-items:center;gap:6px;cursor:pointer}
 .findings{background:#fff;border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:8px;padding:14px 18px;margin:16px 0}
@@ -46,8 +47,9 @@ td.name{white-space:nowrap;font-weight:500}
 tr.r td:first-child{box-shadow:inset 4px 0 0 var(--red)}
 tr.o td:first-child{box-shadow:inset 4px 0 0 var(--amber)}
 tr.b td:first-child{box-shadow:inset 4px 0 0 var(--blue)}
+tr.u td:first-child{box-shadow:inset 4px 0 0 var(--gray)}
 .st{white-space:nowrap;font-weight:500}
-.st.r{color:var(--red)}.st.o{color:var(--amber)}.st.b{color:var(--blue)}
+.st.r{color:var(--red)}.st.o{color:var(--amber)}.st.b{color:var(--blue)}.st.u{color:var(--gray)}
 .links{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:13px}
 .links a{color:#1d4f91;text-decoration:none;border-bottom:1px dotted #1d4f91}
 .links a:hover{background:#e8f0fb}
@@ -65,8 +67,8 @@ footer p{font-size:12.5px;color:var(--muted)}
   thead{display:none}
   table,tbody,tr,td{display:block;width:100%}
   tbody tr{padding:10px 12px;border-left:4px solid transparent}
-  tr.r{border-left-color:var(--red)}tr.o{border-left-color:var(--amber)}tr.b{border-left-color:var(--blue)}
-  tr.r td:first-child,tr.o td:first-child,tr.b td:first-child{box-shadow:none}
+  tr.r{border-left-color:var(--red)}tr.o{border-left-color:var(--amber)}tr.b{border-left-color:var(--blue)}tr.u{border-left-color:var(--gray)}
+  tr.r td:first-child,tr.o td:first-child,tr.b td:first-child,tr.u td:first-child{box-shadow:none}
   tbody td{padding:2px 0;white-space:normal!important}
   td.date,td.code,td.name{display:inline-block;width:auto;margin-right:10px}
   h1{font-size:24px}
@@ -86,6 +88,7 @@ footer p{font-size:12.5px;color:var(--muted)}
     <button class="chip" data-k="r" aria-pressed="false"><span class="dot d-r"></span>公司／子公司系統事件</button>
     <button class="chip" data-k="o" aria-pressed="false"><span class="dot d-o"></span>委外平台／供應鏈</button>
     <button class="chip" data-k="b" aria-pressed="false"><span class="dot d-b"></span>疑似／待釐清</button>
+    <button class="chip" data-k="u" aria-pressed="false"><span class="dot d-u"></span>暗網宣稱（未證實）</button>
     <label class="toggle"><input type="checkbox" id="onlyV"> 只看已有報導連結</label>
     <span class="count" id="count"></span>
   </div>
@@ -105,6 +108,7 @@ footer p{font-size:12.5px;color:var(--muted)}
       <li>同一集團母子公司分別公告時保留紀錄，但不等於不同攻擊事件。</li>
       <li>委外平台事件與品牌客戶事件分開判讀；客戶不必然全部確認資料外洩。</li>
       <li>「遭攻擊／未授權存取」不必然代表已確認個資或機密資料遭外洩。</li>
+      <li>「暗網宣稱（未證實）」為駭客論壇賣家或勒索組織的單方說法，來源為資安情資帳號推文，尚未經公司或主管機關證實，僅供追蹤。</li>
       <li>本表依前述彙整資料製作；正式引用前，仍應逐筆回查 MOPS 原始重大訊息。</li>
     </ol>
     <p>資料來源：公開資訊觀測站重大訊息、ICSDA 資安事件時間軸、iThome 及相關公司公告。事實查核連結來自 iThome、中央社、聯合新聞網、遠見、優分析、風傳媒、nStock、MoneyDJ、GeneOnline、Yahoo 股市等公開報導與重訊轉載。</p>
@@ -130,9 +134,12 @@ const DATA = [
  ["11/30","2887","台新新光金（新光人壽）","子公司新光人壽電子保單下載系統遭未經授權存取。","調查中","r",[["iThome 週報",I+"181026"]]],
  ["11/30","2412","中華電信","非關鍵基礎設施系統遭駭客利用 AI 攻擊，約 4.6 萬筆過往年度抽獎及贈獎資料疑遭未授權存取，涉及姓名、身分證字號、電話。","調查中","r",[["iThome",I+"180911"]],"重訊指出事件涉及的是過往年度名單，未涉及帳號密碼與信用卡資訊。"],
  ["11/30","1419","新紡","委外電商平臺服務廠商伊比薩發現異常資料存取，涉及部分客戶個資及交易記錄。","調查中","o",[["iThome 週報",I+"181026"]],"iThome 週報未標示重訊日，本表暫依報導週次列示，請回查 MOPS。"],
+ ["11/30","—","監理服務網（公路監理）","「Deranked」（DarkForums）與「Havenleaks」（Breachforums）先後兜售監理服務網管理員存取權；宣稱約 870 萬筆汽車記錄（含機車約 2340 萬筆），含車牌、車輛規格及車主姓氏、部分地址、電話。未列價格，接受託管交易。","宣稱未證實","u",[["S2W（Deranked）","https://x.com/S2W_DailyThreat/status/2127211934596706436"],["S2W（Havenleaks）","https://x.com/S2W_DailyThreat/status/2127263645038199272"]],"賣家單方宣稱，尚未看到主管機關說明"],
+ ["11/30","2317","鴻海","駭客組織 WHITEARMOR 宣稱竊得 12 GB、30,120 個檔案（含 205,512 筆應徵者資料、員工身分、供應商紀錄、工廠門禁紀錄及招標資訊），要求 1,500 萬美元比特幣，並威脅 2026-12-19 公開。","待驗證","u",[["Hackmanac","https://x.com/H4ckmanac/status/2127346356083737000"]],"與 12/02 該公司列（宣稱 55 GB）數字不同，是否同一事件尚未釐清"],
  ["11/29","2727","王品","委外訂位服務廠商發現異常資料存取，涉及 5 個月前部分歷史訂位記錄，11 名顧客受影響。","調查中","o",[["iThome 週報",I+"181026"]],"與 11/04 子公司萬鮮的委外購物網站事件為不同事件。"],
  ["11/27","1259","安心食品","偵測到異常惡意網路攻擊，會員資料遭未經授權存取；公司稱不含信用卡號與身分證字號。","調查中","r",[["iThome",I+"180898"]],"公司未說明遭存取的資料內容與範圍；iThome 指出 10 月初曾有摩斯漢堡消費者個資疑似外洩事件。"],
  ["11/26","6902","Gogolook（袋鼠金融）","子公司袋鼠金融科技營運的袋鼠金融平臺 11/25 遭外部攻擊，部分使用者個資外洩；已暫停兌換及查詢功能。","調查中","r",[["iThome",I+"180841"],["公視新聞","https://news.pts.org.tw/article/838005"]],"公視報導稱受影響約占全體會員 10%，並稱駭客利用 AI 自動化手段；iThome 稱外洩範圍仍在確認，兩者尚未對上。"],
+ ["11/23","—","台灣能源控制網路（未具名）","「F_dargon448」在 DarkForums 兜售 25 個工業資產節點的即時 SSH 存取，涉及 161/22.8 kV、400 MVA 高壓設施；貼文未附證明樣本。","宣稱未證實","u",[["S2W","https://x.com/S2W_DailyThreat/status/2124744337405944109"]],"賣家單方宣稱，未指明單位"],
  ["11/21","5278","尚凡","發現不明 IP 位址侵入公司資訊設備，已啟動緊急應變；公告未說明是否涉及資料外洩。","調查中","r",[["iThome",I+"180708"]]],
  ["11/19","6281","全國電","會員收到冒用公司名義的假訂單郵件，姓名、電子郵件、會員卡號與真實資料相符。","待釐清","b",[["iThome",I+"180706"]],"資料來源及影響範圍待釐清。"],
  ["11/19","5434","崇越","子公司全越運動的電商平臺委外服務商伊比薩發現異常資料存取，是否影響消費者資料待確認。","調查中","o",[["iThome",I+"180703"]],"與 11/09 子公司安永生活的委外平臺事件為不同事件。"],
@@ -207,8 +214,8 @@ tbody.innerHTML = DATA.map(([d,c,n,s,st,k,v,note]) => {
   const tools = [
     `<a href="${esc(g("site:ithome.com.tw "+n+" 資安重訊"))}" target="_blank" rel="noopener noreferrer">iThome 搜尋</a>`,
     `<a href="${esc(news(n+" "+c+" 資安"))}" target="_blank" rel="noopener noreferrer">新聞搜尋</a>`,
-    `<a href="https://mops.twse.com.tw/" target="_blank" rel="noopener noreferrer" title="進入後以代號 ${c} 查詢重大訊息">MOPS（代號 ${c}）</a>`
-  ].join("");
+    /^\d+$/.test(c) ? `<a href="https://mops.twse.com.tw/" target="_blank" rel="noopener noreferrer" title="進入後以代號 ${c} 查詢重大訊息">MOPS（代號 ${c}）</a>` : ""
+  ].filter(Boolean).join("");
   const hay = (d+c+n+s+st+(note||"")+v.map(x=>x[0]).join("")).toLowerCase();
   return `<tr class="${k}" data-k="${k}" data-v="${v.length?1:0}" data-h="${esc(hay)}">
     <td class="date">${d}</td><td class="code">${c}</td><td class="name">${esc(n)}</td>
@@ -309,7 +316,7 @@ onlyV.addEventListener("change", () => { page = 1; render(); });
 (function init(){
   const p = new URLSearchParams(location.hash.slice(1));
   q.value = p.get("q") || "";
-  const k = p.get("k"); if(["r","o","b"].includes(k)) setKind(k);
+  const k = p.get("k"); if(["r","o","b","u"].includes(k)) setKind(k);
   onlyV.checked = p.get("v") === "1";
   page = parseInt(p.get("p"), 10) || 1;
   render();
