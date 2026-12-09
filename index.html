@@ -17,7 +17,16 @@ h1{font-size:30px;margin:0;color:var(--navy);letter-spacing:.02em}
 .sub{color:var(--muted);letter-spacing:.08em;font-size:14px;margin-top:2px}
 .meta{margin:14px 0 18px;padding-bottom:14px;border-bottom:2px solid var(--navy);font-size:15px}
 .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
-.toolbar input[type=search]{flex:1 1 240px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px;background:#fff}
+.toolbar input[type=search]{flex:1 1 100%;padding:11px 14px;border:1px solid var(--line);border-radius:8px;font-size:16px;background:#fff}
+.toolbar input[type=search]:focus{outline:2px solid #1d4f91;outline-offset:1px}
+mark{background:#ffe58f;color:inherit;border-radius:2px;padding:0 1px}
+.empty{display:none;text-align:center;color:var(--muted);padding:28px 0;background:#fff;border-radius:10px}
+.pager{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin:16px 0 4px}
+.pager button{min-width:38px;padding:7px 12px;border:1px solid var(--line);background:#fff;border-radius:8px;font-size:14px;cursor:pointer;color:var(--ink)}
+.pager button:hover:not(:disabled){background:#e8f0fb}
+.pager button[aria-current=page]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pager button:disabled{opacity:.4;cursor:default}
+.pager .gap{color:var(--muted);padding:0 2px}
 .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
 .chip[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
 .dot{width:10px;height:10px;border-radius:2px;display:inline-block}
@@ -72,7 +81,7 @@ footer p{font-size:12.5px;color:var(--muted)}
 
 
   <div class="toolbar">
-    <input type="search" id="q" placeholder="搜尋公司、代號或關鍵字（例：Cyberbiz、91APP、勒索）">
+    <input type="search" id="q" placeholder="搜尋全部資料：公司、代號、關鍵字（例：Cyberbiz、91APP、勒索）" aria-label="搜尋全部資料">
     <button class="chip" data-k="all" aria-pressed="true">全部</button>
     <button class="chip" data-k="r" aria-pressed="false"><span class="dot d-r"></span>公司／子公司系統事件</button>
     <button class="chip" data-k="o" aria-pressed="false"><span class="dot d-o"></span>委外平台／供應鏈</button>
@@ -86,6 +95,8 @@ footer p{font-size:12.5px;color:var(--muted)}
     <thead><tr><th>公告日</th><th>代號</th><th>公司</th><th>事件摘要</th><th>狀態</th><th>事實查核連結</th></tr></thead>
     <tbody id="rows"></tbody>
   </table>
+  <div class="empty" id="empty">找不到符合的事件。試試其他關鍵字，或清除搜尋與篩選。</div>
+  <nav class="pager" id="pager" aria-label="分頁"></nav>
 
   <footer>
     <h3>閱讀說明</h3>
@@ -207,24 +218,102 @@ tbody.innerHTML = DATA.map(([d,c,n,s,st,k,v,note]) => {
   </tr>`;
 }).join("");
 
-let kind = "all";
+const PER = 10;
+let kind = "all", page = 1;
 const q = document.getElementById("q"), onlyV = document.getElementById("onlyV"), count = document.getElementById("count");
-function apply(){
-  const t = q.value.trim().toLowerCase();
-  let n = 0;
-  tbody.querySelectorAll("tr").forEach(tr => {
-    const show = (kind==="all"||tr.dataset.k===kind) && (!onlyV.checked||tr.dataset.v==="1") && (!t||tr.dataset.h.includes(t));
-    tr.style.display = show ? "" : "none";
-    if(show) n++;
+const pager = document.getElementById("pager"), empty = document.getElementById("empty"), table = document.querySelector("table");
+const rowsAll = [...tbody.querySelectorAll("tr")];
+const orig = new Map(rowsAll.map(tr => [tr, tr.innerHTML]));
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+function highlight(tr, t){
+  tr.innerHTML = orig.get(tr);
+  if(!t) return;
+  const re = new RegExp(reEsc(t), "gi");
+  const w = document.createTreeWalker(tr, NodeFilter.SHOW_TEXT);
+  const hits = [];
+  while(w.nextNode()) if(re.test(w.currentNode.nodeValue)) hits.push(w.currentNode);
+  hits.forEach(node => {
+    re.lastIndex = 0;
+    const frag = document.createDocumentFragment();
+    let last = 0, m, txt = node.nodeValue;
+    while((m = re.exec(txt))){
+      frag.append(txt.slice(last, m.index));
+      const mk = document.createElement("mark"); mk.textContent = m[0]; frag.append(mk);
+      last = m.index + m[0].length;
+      if(m[0].length === 0) re.lastIndex++;
+    }
+    frag.append(txt.slice(last));
+    node.replaceWith(frag);
   });
-  count.textContent = `顯示 ${n} / ${DATA.length} 筆`;
 }
-document.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
-  document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x===b));
-  kind = b.dataset.k; apply();
-}));
-q.addEventListener("input", apply); onlyV.addEventListener("change", apply);
-apply();
+
+function pageList(n, c){
+  const a = [];
+  for(let i = 1; i <= n; i++){
+    if(i === 1 || i === n || Math.abs(i - c) <= 1) a.push(i);
+    else if(a[a.length-1] !== "…") a.push("…");
+  }
+  return a;
+}
+function mkBtn(label, p, o = {}){
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = label;
+  if(o.cur) b.setAttribute("aria-current", "page");
+  if(o.off) b.disabled = true;
+  else b.addEventListener("click", () => { page = p; render(true); });
+  return b;
+}
+function saveHash(){
+  const p = new URLSearchParams();
+  const t = q.value.trim();
+  if(t) p.set("q", t);
+  if(kind !== "all") p.set("k", kind);
+  if(onlyV.checked) p.set("v", "1");
+  if(page > 1) p.set("p", page);
+  const h = p.toString();
+  history.replaceState(null, "", location.pathname + location.search + (h ? "#" + h : ""));
+}
+function render(scroll){
+  const t = q.value.trim().toLowerCase();
+  const list = rowsAll.filter(tr => (kind==="all"||tr.dataset.k===kind) && (!onlyV.checked||tr.dataset.v==="1") && (!t||tr.dataset.h.includes(t)));
+  const pages = Math.max(1, Math.ceil(list.length / PER));
+  if(page > pages) page = pages;
+  if(page < 1) page = 1;
+  const start = (page - 1) * PER, cur = new Set(list.slice(start, start + PER));
+  rowsAll.forEach(tr => { const on = cur.has(tr); tr.style.display = on ? "" : "none"; if(on) highlight(tr, t); });
+  count.textContent = list.length
+    ? `共 ${list.length} 筆，顯示第 ${start+1}–${start+cur.size} 筆（第 ${page} / ${pages} 頁）`
+    : `共 0 筆（資料庫共 ${DATA.length} 筆）`;
+  empty.style.display = list.length ? "none" : "block";
+  table.style.display = list.length ? "" : "none";
+  pager.innerHTML = "";
+  pager.style.display = list.length > PER ? "flex" : "none";
+  pager.append(mkBtn("上一頁", page - 1, {off: page === 1}));
+  pageList(pages, page).forEach(x => {
+    if(x === "…"){ const s = document.createElement("span"); s.className = "gap"; s.textContent = "…"; pager.append(s); }
+    else pager.append(mkBtn(x, x, {cur: x === page}));
+  });
+  pager.append(mkBtn("下一頁", page + 1, {off: page === pages}));
+  saveHash();
+  if(scroll) (q.closest(".toolbar") || table).scrollIntoView({behavior: "smooth", block: "start"});
+}
+function setKind(k){
+  kind = k;
+  document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x.dataset.k === k));
+}
+document.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => { setKind(b.dataset.k); page = 1; render(); }));
+q.addEventListener("input", () => { page = 1; render(); });
+onlyV.addEventListener("change", () => { page = 1; render(); });
+
+(function init(){
+  const p = new URLSearchParams(location.hash.slice(1));
+  q.value = p.get("q") || "";
+  const k = p.get("k"); if(["r","o","b"].includes(k)) setKind(k);
+  onlyV.checked = p.get("v") === "1";
+  page = parseInt(p.get("p"), 10) || 1;
+  render();
+})();
 </script>
 </body>
 </html>
