@@ -1,4 +1,4 @@
-# tw-incident-register
+# 駭了沒（tw-incident-register）
 
 台灣上市櫃公司資安事件追蹤（附事實查核連結）。單檔靜態頁面，部署在 Cloudflare Pages：https://it-threats.sryze.cc
 
