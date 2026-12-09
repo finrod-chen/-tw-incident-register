@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>台灣上市櫃公司資安事件追蹤｜附事實查核連結</title>
+<meta name="description" content="2026 年 8 月至 11 月 17 日台灣上市櫃公司資安重大訊息彙整，逐筆附報導與查證連結。">
+<style>
+:root{
+  --navy:#14233f; --ink:#1c2740; --muted:#6b7a99; --line:#d9dfe9; --bg:#f4f6fa;
+  --red:#b9403f; --amber:#b8782a; --blue:#3f6c8f; --ok:#2f7d5b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding:32px 20px 60px}
+h1{font-size:30px;margin:0;color:var(--navy);letter-spacing:.02em}
+.sub{color:var(--muted);letter-spacing:.08em;font-size:14px;margin-top:2px}
+.meta{margin:14px 0 18px;padding-bottom:14px;border-bottom:2px solid var(--navy);font-size:15px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.toolbar input[type=search]{flex:1 1 240px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px;background:#fff}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.chip[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.dot{width:10px;height:10px;border-radius:2px;display:inline-block}
+.d-r{background:var(--red)}.d-o{background:var(--amber)}.d-b{background:var(--blue)}
+.toggle{font-size:14px;color:var(--muted);display:flex;align-items:center;gap:6px;cursor:pointer}
+.findings{background:#fff;border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:8px;padding:14px 18px;margin:16px 0}
+.findings h2{font-size:16px;margin:0 0 6px;color:var(--navy)}
+.findings ul{margin:0;padding-left:20px;font-size:14px}
+.findings li{margin:3px 0}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(20,35,63,.08)}
+thead th{background:var(--navy);color:#fff;text-align:left;font-weight:500;padding:11px 12px;font-size:14px;white-space:nowrap}
+tbody tr{border-bottom:1px solid #edf0f5}
+tbody tr:nth-child(even){background:#f7f9fc}
+tbody td{padding:10px 12px;vertical-align:top;font-size:14.5px}
+td.date,td.code{white-space:nowrap;font-variant-numeric:tabular-nums}
+td.name{white-space:nowrap;font-weight:500}
+tr.r td:first-child{box-shadow:inset 4px 0 0 var(--red)}
+tr.o td:first-child{box-shadow:inset 4px 0 0 var(--amber)}
+tr.b td:first-child{box-shadow:inset 4px 0 0 var(--blue)}
+.st{white-space:nowrap;font-weight:500}
+.st.r{color:var(--red)}.st.o{color:var(--amber)}.st.b{color:var(--blue)}
+.links{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:13px}
+.links a{color:#1d4f91;text-decoration:none;border-bottom:1px dotted #1d4f91}
+.links a:hover{background:#e8f0fb}
+.links a.v::before{content:"✓ ";color:var(--ok);font-weight:700}
+.links .sep{color:var(--line)}
+.note{margin-top:4px;font-size:12.5px;color:#9a5b12;background:#fff6e8;border-radius:4px;padding:2px 8px;display:inline-block}
+.nov{font-size:12.5px;color:var(--muted)}
+.legend{font-size:13px;color:var(--muted);margin:6px 0}
+footer{margin-top:28px;border-top:2px solid var(--navy);padding-top:14px}
+footer h3{margin:0 0 6px;color:var(--navy);font-size:18px}
+footer ol{margin:0;padding-left:20px;font-size:13.5px;color:#4b5873}
+footer p{font-size:12.5px;color:var(--muted)}
+.count{font-size:13px;color:var(--muted);margin-left:auto}
+@media (max-width:820px){
+  thead{display:none}
+  table,tbody,tr,td{display:block;width:100%}
+  tbody tr{padding:10px 12px;border-left:4px solid transparent}
+  tr.r{border-left-color:var(--red)}tr.o{border-left-color:var(--amber)}tr.b{border-left-color:var(--blue)}
+  tr.r td:first-child,tr.o td:first-child,tr.b td:first-child{box-shadow:none}
+  tbody td{padding:2px 0;white-space:normal!important}
+  td.date,td.code,td.name{display:inline-block;width:auto;margin-right:10px}
+  h1{font-size:24px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>台灣上市櫃公司資安事件追蹤</h1>
+  <div class="sub">CYBERSECURITY INCIDENT REGISTER ／ TAIWAN</div>
+  <div class="meta">依公告日期排序｜2026 年 8 月—11 月 17 日｜頁面更新：2026-11-18</div>
+
+
+  <div class="toolbar">
+    <input type="search" id="q" placeholder="搜尋公司、代號或關鍵字（例：Cyberbiz、91APP、勒索）">
+    <button class="chip" data-k="all" aria-pressed="true">全部</button>
+    <button class="chip" data-k="r" aria-pressed="false"><span class="dot d-r"></span>公司／子公司系統事件</button>
+    <button class="chip" data-k="o" aria-pressed="false"><span class="dot d-o"></span>委外平台／供應鏈</button>
+    <button class="chip" data-k="b" aria-pressed="false"><span class="dot d-b"></span>疑似／待釐清</button>
+    <label class="toggle"><input type="checkbox" id="onlyV"> 只看已有報導連結</label>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="legend">連結說明：<b style="color:var(--ok)">✓ 綠勾</b> ＝ 搜尋時已讀到該報導且內容與本列相符；其餘為「查證捷徑」（搜尋頁），只是方便回查，並非已核對的來源。</div>
+
+  <table>
+    <thead><tr><th>公告日</th><th>代號</th><th>公司</th><th>事件摘要</th><th>狀態</th><th>事實查核連結</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <footer>
+    <h3>閱讀說明</h3>
+    <ol>
+      <li>本表以公告／首次公開揭露日期排序，不代表實際入侵日期。</li>
+      <li>同一集團母子公司分別公告時保留紀錄，但不等於不同攻擊事件。</li>
+      <li>委外平台事件與品牌客戶事件分開判讀；客戶不必然全部確認資料外洩。</li>
+      <li>「遭攻擊／未授權存取」不必然代表已確認個資或機密資料遭外洩。</li>
+      <li>本表依前述彙整資料製作；正式引用前，仍應逐筆回查 MOPS 原始重大訊息。</li>
+    </ol>
+    <p>資料來源：公開資訊觀測站重大訊息、ICSDA 資安事件時間軸、iThome 及相關公司公告。事實查核連結來自 iThome、中央社、聯合新聞網、遠見、優分析、風傳媒、nStock、MoneyDJ、GeneOnline、Yahoo 股市等公開報導與重訊轉載。</p>
+    <p>
+      快速入口：
+      <a href="https://mops.twse.com.tw/" target="_blank" rel="noopener">公開資訊觀測站（MOPS）</a> ｜
+      <a href="https://www.ithome.com.tw/tags/%E4%B8%8A%E5%B8%82%E6%AB%83%E5%85%AC%E5%8F%B8%E8%B3%87%E5%AE%89%E4%BA%8B%E4%BB%B6%E5%85%AC%E5%91%8A" target="_blank" rel="noopener">iThome「上市櫃公司資安事件公告」專題</a>
+    </p>
+  </footer>
+</div>
+
+<script>
+// k: r=公司/子公司系統事件, o=委外平台/供應鏈, b=疑似/待釐清
+// v: 已核對報導 [標籤, 網址]；note: 查核備註
+const I = "https://www.ithome.com.tw/news/";
+const DATA = [
+ ["11/17","7821","神數","部分資訊系統遭外部攻擊，確認未授權存取；影響調查中。","調查中","r",[["udn 聯合新聞網","https://udn.com/news/story/7241/9884723"],["重訊全文（Yahoo 股市）","https://tw.stock.yahoo.com/news/%E5%85%AC%E5%91%8A-%E7%A5%9E%E6%95%B8%E8%B3%87%E8%A8%8A%E5%AE%89%E5%85%A8%E4%BA%8B%E4%BB%B6%E8%AA%AA%E6%98%8E-064433919.html"]]],
+ ["11/17","1716","永信藥品","會員反映疑似個資外洩，涉及委外電商平台。","待釐清","o",[["重訊全文（Yahoo 股市）","https://tw.stock.yahoo.com/news/%E6%B0%B8%E4%BF%A1%E8%97%A5%E5%93%81-%E5%85%AC%E5%91%8A%E6%9C%AC%E5%85%AC%E5%8F%B8%E5%A7%94%E5%A4%96%E8%B3%BC%E7%89%A9%E7%B6%B2%E7%AB%99%E6%9C%8D%E5%8B%99%E5%BB%A0%E5%95%86%E7%99%BC%E7%94%9F%E8%B3%87%E8%A8%8A%E5%AE%89%E5%85%A8%E4%BA%8B%E4%BB%B6-095400232.html"],["MoneyDJ","https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=fda57223-98d2-4431-a2c1-2ee27d8d2fa0"]]],
+ ["11/17","3705","永信","代子公司公告同一委外購物網站事件；與 1716 為同一事件。","同一事件","o",[["重訊全文（GeneOnline）","https://geneonline.news/%E6%B0%B8%E4%BF%A1-3705-%E4%BB%A3%E9%87%8D%E8%A6%81%E5%AD%90%E5%85%AC%E5%8F%B8%E6%B0%B8%E4%BF%A1%E8%97%A5%E5%93%81%E5%B7%A5%E6%A5%AD%E8%82%A1%E4%BB%BD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8-7/"],["MoneyDJ","https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=e9e9789c-77e1-417e-ac36-0ca12556d0ff"]]],
+ ["11/16","6272","驊陞","部分資訊系統主機遭攻擊；初步未發現資料外洩。","未發現外洩","r",[["iThome",I+"180554"]]],
+ ["11/16","2939","永邑-KY","子公司委外 Cyberbiz 資料庫遭未授權存取，涉及訂單資料。","調查中","o",[["iThome",I+"180550"]]],
+ ["11/12","2207","和泰車","子公司商城 141 筆訂單受影響，其中 132 筆涉及個資。","已確認","o",[["iThome 週報",I+"180500"],["iThome 日報",I+"180494"]]],
+ ["11/12","2607","榮運","子公司長榮物流部分資訊系統遭攻擊。","調查中","r",[["iThome",I+"180484"]]],
+ ["11/12","3702","大聯大","部分員工姓名及公務電子郵件遭未授權存取。","已確認","r",[["iThome",I+"180487"]]],
+ ["11/12","5321","美而快","電商系統異常存取，部分請求涉及會員訂單 API。","調查中","r",[["iThome 日報",I+"180494"],["iThome 週報",I+"180500"]]],
+ ["11/11","5348","正能量智能","子公司 WooCommerce 電商資料庫遭未授權存取及資料擷取。","已確認","r",[["iThome 日報",I+"180494"]]],
+ ["11/11","7713","威力德生醫","委外 Cyberbiz 資料庫異常存取，涉及訂單資料。","已確認","o",[["iThome",I+"180476"]]],
+ ["11/10","1268","漢來美食","委外購物商城資料庫異常存取。","調查中","o",[["iThome 週報",I+"180500"]]],
+ ["11/10","1234","黑松","委外購物商城資料可能受影響。","調查中","o",[["iThome",I+"180420"]]],
+ ["11/10","8921","沈氏","消費者反映 Jcolor 疑似個資外洩。","待釐清","b",[["nStock 重訊","https://www.nstock.tw/news/article_m?id=562884"]],"nStock 標題僅證實「接獲消費者反應疑似個資外洩」；Jcolor 一詞未在該頁見到。"],
+ ["11/09","6776","展碁國際","子公司好漾生活線上商店受委外平台事件影響。","調查中","o",[["iThome 週報",I+"180500"]]],
+ ["11/09","2432","倚天酷碁","子公司購物網站受委外平台事件影響。","調查中","o",[["iThome",I+"180322"]],"iThome 報導公告日為 11/06，與本表 11/09 不符。"],
+ ["11/09","5434","崇越","子公司安永生活電商平台受委外服務事件影響。","調查中","o",[["iThome",I+"180351"]]],
+ ["11/09","4138","曜亞","子公司購物網站受委外平台事件影響。","調查中","o",[["iThome 日報",I+"180375"]]],
+ ["11/06","1737","臺鹽","委外平台資料庫異常存取。","調查中","o",[["iThome",I+"180328"]]],
+ ["11/04","2727","王品","子公司萬鮮委外購物網站服務商發生資安事件。","調查中","o",[["風傳媒（專題頁）","https://www.storm.mg/keyword/%E8%B3%87%E5%AE%89%E4%BA%8B%E4%BB%B6"]]],
+ ["10/30","6856","鑫傳","公司及子公司遭攻擊，部分檔案遭加密。","調查中","r",[["iThome",I+"180138"]]],
+ ["10/30","6464","台數科","伺服器遭攻擊，部分檔案遭加密。","調查中","r",[["iThome",I+"180137"]]],
+ ["10/30","9919","康那香","受 91APP 電商平台事件波及。","供應鏈事件","o",[["iThome",I+"180135"]]],
+ ["10/29","6811","宏碁資訊","承辦系統發生個資事件，不能直接視為公司自身遭駭。","待釐清","b",[],"多次搜尋未找到該公司對應的資安重訊或報導，請直接回查 MOPS。"],
+ ["10/23","8462","柏文","Commerce Cloud 訂單資料庫事件。","調查中","o",[["iThome",I+"179962"]]],
+ ["10/22","6496","科懋","委外銷售平台遭自動化攻擊，訂單資料遭擷取。","已確認","o",[["iThome 週報",I+"179896"]]],
+ ["10/22","2940","歐都納","委外平台資料庫遭自動化攻擊。","待核實","o",[["iThome 週報",I+"179896"]]],
+ ["10/22","7516","清淨海","委外平台疑遭第三方不當取得資料。","待核實","o",[["iThome 週報",I+"179896"]]],
+ ["10/21","2723","美食-KY","台灣子公司部分資訊系統遭攻擊。","調查中","r",[["iThome",I+"179898"]]],
+ ["10/21","6242","立康","委外購物平台疑似遭第三方取得資料。","調查中","o",[["重訊全文（GeneOnline）","https://geneonline.news/%E7%AB%8B%E5%BA%B7-6242-%E6%9C%AC%E5%85%AC%E5%8F%B8%E6%8E%A5%E7%8D%B2%E6%B6%88%E8%B2%BB%E8%80%85%E5%8F%8D%E6%98%A0%E7%96%91%E4%BC%BC%E5%80%8B%E8%B3%87%E5%A4%96%E6%B4%A9%E4%BA%8B%E4%BB%B6/"]]],
+ ["10/19","2916","滿心","委外平台資料庫遭自動化攻擊，部分資訊疑遭擷取。","調查中","o",[["iThome 週報",I+"179896"]]],
+ ["10/16","6741","91APP","Commerce Cloud 訂單資料庫遭未授權存取；公布潛在影響範圍。","已確認","o",[["iThome：重訊",I+"179872"],["iThome：25 天調查時間軸",I+"179923"],["優分析：1,329 品牌／479.8 萬人","https://uanalyze.com.tw/articles/4816157965"],["遠見：通報時差","https://www.gvm.com.tw/article/133880"]],"重訊事實發生日為 10/14；91APP 調查報告指攻擊發生於 10/3。"],
+ ["10/09","4953","緯致","內部系統異常存取，部分員工及公務聯繫資訊遭讀取。","已確認","r",[["中央社","https://cna.com.tw/news/afe/202610090092.aspx"]]],
+ ["10/07","6128","上福","海外子公司 Katun 資訊系統異常存取。","調查中","r",[["iThome 週報",I+"179528"]]],
+ ["10/07","4175","杏一","消費者反映委外官網平台疑似個資外洩。","待釐清","o",[["iThome 週報",I+"179528"]]],
+ ["09/19","6968","萬達寵物","消費者反映疑似個資外洩。","待釐清","b",[["iThome（7/27 報導）",I+"177675"]],"iThome 報導為 7/27「合作廠商資訊系統遭入侵」，與本表 09/19 日期及內容不同，須回查 MOPS。"],
+ ["09/18","2332","友訊","網站遭大量帳號密碼嘗試登入（撞庫）。","已採防護","r",[["iThome 資安重訊列表","https://www.ithome.com.tw/tags/%E8%B3%87%E5%AE%89%E9%87%8D%E8%A8%8A"]]],
+ ["09/15","2645","長榮航太","部分內部系統遭攻擊。","未發現敏感資料外洩","r",[["iThome",I+"178984"]]],
+ ["09/15","2618","長榮航空","惡意 IP 入侵資訊環境，員工姓名及公務聯繫資訊遭取得。","已確認","r",[["iThome",I+"178984"]]],
+ ["09/14","7744","崴寶","系統遭入侵及資料加密。","未發現機密或個資外洩","r",[["iThome 資安重訊列表","https://www.ithome.com.tw/tags/%E8%B3%87%E5%AE%89%E9%87%8D%E8%A8%8A"]]],
+ ["09/11","6523","達爾膚","部分內部系統遭網路攻擊。","未發現個資外洩","r",[["iThome",I+"178893"]]],
+ ["09/09","2640","台灣大車隊","子公司全球商務科技部分資訊系統遭攻擊。","調查中","r",[["iThome",I+"178835"]]],
+ ["09/07","6136","富爾特","子公司格帝控股伺服器遭勒索病毒攻擊。","調查中","r",[["nStock 重訊","https://www.nstock.tw/news/article_m?id=540934"]]],
+ ["09/02","7828","創新服務","部分伺服器遭勒索病毒攻擊。","調查中","r",[["iThome 資安重訊列表","https://www.ithome.com.tw/tags/%E8%B3%87%E5%AE%89%E9%87%8D%E8%A8%8A"]]],
+ ["09/01","7898","乾瞻","ERP 系統遭加密攻擊，研發環境隔離。","調查中","r",[],"多次搜尋未找到該公司對應的資安重訊或報導，請直接回查 MOPS。"],
+ ["08/11","6534","正瀚","部分資訊系統遭駭客攻擊。","調查中","r",[["iThome",I+"178076"]]],
+ ["08/10","4173","久裕","系統遭加密攻擊，復原後再次遭攻擊。","調查中","r",[["iThome 資安重訊列表","https://www.ithome.com.tw/tags/%E8%B3%87%E5%AE%89%E9%87%8D%E8%A8%8A"]]],
+ ["08/07","6576","逸達","資訊系統遭攻擊，委請外部專家處理。","調查中","r",[["iThome",I+"177983"]]],
+ ["08/05","3543","州巧","公司及海外子公司部分系統遭入侵。","調查中","r",[["iThome 資安重訊列表","https://www.ithome.com.tw/tags/%E8%B3%87%E5%AE%89%E9%87%8D%E8%A8%8A"]]],
+ ["08/03","6446","藥華藥","公司及子公司部分資訊系統遭攻擊。","調查中","r",[["iThome",I+"177838"]]]
+];
+
+const g = s => "https://www.google.com/search?q=" + encodeURIComponent(s);
+const news = s => "https://news.google.com/search?q=" + encodeURIComponent(s) + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+const tbody = document.getElementById("rows");
+tbody.innerHTML = DATA.map(([d,c,n,s,st,k,v,note]) => {
+  const verified = v.map(([l,u]) => `<a class="v" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(l)}</a>`).join("");
+  const tools = [
+    `<a href="${esc(g("site:ithome.com.tw "+n+" 資安重訊"))}" target="_blank" rel="noopener noreferrer">iThome 搜尋</a>`,
+    `<a href="${esc(news(n+" "+c+" 資安"))}" target="_blank" rel="noopener noreferrer">新聞搜尋</a>`,
+    `<a href="https://mops.twse.com.tw/" target="_blank" rel="noopener noreferrer" title="進入後以代號 ${c} 查詢重大訊息">MOPS（代號 ${c}）</a>`
+  ].join("");
+  const hay = (d+c+n+s+st+(note||"")+v.map(x=>x[0]).join("")).toLowerCase();
+  return `<tr class="${k}" data-k="${k}" data-v="${v.length?1:0}" data-h="${esc(hay)}">
+    <td class="date">${d}</td><td class="code">${c}</td><td class="name">${esc(n)}</td>
+    <td>${esc(s)}${note?`<div class="note">查核備註：${esc(note)}</div>`:""}</td>
+    <td class="st ${k}">${esc(st)}</td>
+    <td><div class="links">${verified}${verified?'<span class="sep">｜</span>':'<span class="nov">尚未找到單篇報導：</span>'}${tools}</div></td>
+  </tr>`;
+}).join("");
+
+let kind = "all";
+const q = document.getElementById("q"), onlyV = document.getElementById("onlyV"), count = document.getElementById("count");
+function apply(){
+  const t = q.value.trim().toLowerCase();
+  let n = 0;
+  tbody.querySelectorAll("tr").forEach(tr => {
+    const show = (kind==="all"||tr.dataset.k===kind) && (!onlyV.checked||tr.dataset.v==="1") && (!t||tr.dataset.h.includes(t));
+    tr.style.display = show ? "" : "none";
+    if(show) n++;
+  });
+  count.textContent = `顯示 ${n} / ${DATA.length} 筆`;
+}
+document.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x===b));
+  kind = b.dataset.k; apply();
+}));
+q.addEventListener("input", apply); onlyV.addEventListener("change", apply);
+apply();
+</script>
+</body>
+</html>
