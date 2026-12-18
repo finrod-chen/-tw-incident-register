@@ -1,6 +1,21 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-18",
  "rows": [
+  {
+   "d": "12/17",
+   "c": "—",
+   "n": "台壽",
+   "s": "金管會表示台壽資安事件來自境外IP攻擊。",
+   "st": "已確認",
+   "k": "b",
+   "v": [
+    {
+     "l": "經濟日報",
+     "u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9SbmY0T282cElaNm9CN0M0S3Y5RUJRSDRyVHhaa3dLOVFLLUZSU1NySkEtaEU4TkNpRFZvSmcwZ2x4b2FkaEN3d0xkYzB0MjJrRV9taF9iaG5KYXAwRjlZ0gFfQVVfeXFMT1JuZjRPbzZwSVo2b0I3QzRLdjlFQlFINHJUeFprd0s5UUstRlJTU3JKQS1oRThOQ2lEVm9KZzBnbHhvYWRoQ3d3TGRjMHQyMmtFX21oX2JobkphcDBGOVk?oc=5"
+    }
+   ],
+   "note": "自動蒐集草稿，已由人工核准收錄；原文內容尚待回查"
+  },
   {
    "d": "12/11",
    "c": "9943",
