@@ -1,6 +1,21 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-22",
  "rows": [
+  {
+   "d": "12/22",
+   "c": "—",
+   "n": "展碁國際",
+   "s": "據報導，展碁國際發生1宗資料外洩及保安事故。",
+   "st": "已確認",
+   "k": "r",
+   "v": [
+    {
+     "l": "TechRitual",
+     "u": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1IY3g2MWhFQ0txMlotMDR4VW5vdDdkMHpmakFwQ3Q3RkRxWnVXZWltdzBWdHM3MWlvTGpNNEVPYnhoVUpndHlrOTFPREFaQ05GRlNRZnE5RGE4RjJ0MWc?oc=5"
+    }
+   ],
+   "note": "自動蒐集草稿，已由人工核准收錄；原文內容尚待回查"
+  },
   {
    "d": "12/17",
    "c": "—",
