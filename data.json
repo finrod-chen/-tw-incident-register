@@ -1,6 +1,21 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-25",
  "rows": [
+  {
+   "d": "12/24",
+   "c": "—",
+   "n": "研華",
+   "s": "研華重訊遭網路攻擊，已清除惡意程式並稱營運未受影響。",
+   "st": "已確認",
+   "k": "r",
+   "v": [
+    {
+     "l": "鏈新聞 ABMedia",
+     "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBfWV9aQS1ROF9lZ2tzbFhaTzhmY05wMkh1M3FiUHMyTVhfM3JVX3dxU0dCcXZaVVl5VjRrT3laaGg0dTBFLURmVWVVN0VUaXpWNzlCNEJWNHVrVTVPS2t6cG5ydTNBZ1o3aHRXbA?oc=5"
+    }
+   ],
+   "note": "自動蒐集草稿，已由人工核准收錄；原文內容尚待回查"
+  },
   {
    "d": "12/22",
    "c": "—",
