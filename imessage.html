@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iMessage 詐騙為什麼突然變多？｜駭了沒</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="整理警政單位公開數據，分析 2026 年 11 月起 iMessage 假扣款詐騙升溫的可能原因。">
+<meta property="og:title" content="iMessage 詐騙為什麼突然變多？｜駭了沒">
+<meta property="og:description" content="整理警政單位公開數據，分析 2026 年 11 月起 iMessage 假扣款詐騙升溫的可能原因。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://it-threats.sryze.cc/imessage">
+<meta property="og:image" content="https://it-threats.sryze.cc/og-image.png">
+<meta name="theme-color" content="#14233f">
+<style>
+:root{
+  --navy:#14233f; --ink:#1c2740; --muted:#6b7a99; --line:#d9dfe9; --bg:#f4f6fa;
+  --red:#b9403f; --gray:#6d5a8f; --amber:#b8782a; --blue:#3f6c8f; --ok:#2f7d5b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding:32px 20px 60px}
+.brand{display:flex;align-items:center;gap:14px}
+h1{font-size:32px;line-height:1.15;margin:0;color:var(--navy);letter-spacing:.04em}
+.tag{font-size:16px;color:var(--ink);margin-top:2px}
+.sub{color:var(--muted);letter-spacing:.08em;font-size:14px;margin-top:2px}
+.meta{margin:14px 0 18px;padding-bottom:14px;border-bottom:2px solid var(--navy);font-size:15px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.toolbar input[type=search]{flex:1 1 100%;padding:11px 14px;border:1px solid var(--line);border-radius:8px;font-size:16px;background:#fff}
+.toolbar input[type=search]:focus{outline:2px solid #1d4f91;outline-offset:1px}
+mark{background:#ffe58f;color:inherit;border-radius:2px;padding:0 1px}
+.empty{display:none;text-align:center;color:var(--muted);padding:28px 0;background:#fff;border-radius:10px}
+.pager{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin:16px 0 4px}
+.pager button{min-width:38px;padding:7px 12px;border:1px solid var(--line);background:#fff;border-radius:8px;font-size:14px;cursor:pointer;color:var(--ink)}
+.pager button:hover:not(:disabled){background:#e8f0fb}
+.pager button[aria-current=page]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pager button:disabled{opacity:.4;cursor:default}
+.pager .gap{color:var(--muted);padding:0 2px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.chip[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.dot{width:10px;height:10px;border-radius:2px;display:inline-block}
+.d-u{background:var(--gray)}
+.d-r{background:var(--red)}.d-o{background:var(--amber)}.d-b{background:var(--blue)}
+.toggle{font-size:14px;color:var(--muted);display:flex;align-items:center;gap:6px;cursor:pointer}
+.findings{background:#fff;border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:8px;padding:14px 18px;margin:16px 0}
+.findings h2{font-size:16px;margin:0 0 6px;color:var(--navy)}
+.findings ul{margin:0;padding-left:20px;font-size:14px}
+.findings li{margin:3px 0}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(20,35,63,.08)}
+thead th{background:var(--navy);color:#fff;text-align:left;font-weight:500;padding:11px 12px;font-size:14px;white-space:nowrap}
+tbody tr{border-bottom:1px solid #edf0f5}
+tbody tr:nth-child(even){background:#f7f9fc}
+tbody td{padding:10px 12px;vertical-align:top;font-size:14.5px}
+td.date,td.code{white-space:nowrap;font-variant-numeric:tabular-nums}
+td.name{white-space:nowrap;font-weight:500}
+tr.r td:first-child{box-shadow:inset 4px 0 0 var(--red)}
+tr.o td:first-child{box-shadow:inset 4px 0 0 var(--amber)}
+tr.b td:first-child{box-shadow:inset 4px 0 0 var(--blue)}
+tr.u td:first-child{box-shadow:inset 4px 0 0 var(--gray)}
+.st{white-space:nowrap;font-weight:500}
+.st.r{color:var(--red)}.st.o{color:var(--amber)}.st.b{color:var(--blue)}.st.u{color:var(--gray)}
+.links{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:13px}
+.links a{color:#1d4f91;text-decoration:none;border-bottom:1px dotted #1d4f91}
+.links a:hover{background:#e8f0fb}
+.links a.v::before{content:"✓ ";color:var(--ok);font-weight:700}
+.links .sep{color:var(--line)}
+.note{margin-top:4px;font-size:12.5px;color:#9a5b12;background:#fff6e8;border-radius:4px;padding:2px 8px;display:inline-block}
+.nov{font-size:12.5px;color:var(--muted)}
+.legend{font-size:13px;color:var(--muted);margin:6px 0}
+footer{margin-top:28px;border-top:2px solid var(--navy);padding-top:14px}
+footer h3{margin:0 0 6px;color:var(--navy);font-size:18px}
+footer ol{margin:0;padding-left:20px;font-size:13.5px;color:#4b5873}
+footer p{font-size:12.5px;color:var(--muted)}
+.count{font-size:13px;color:var(--muted);margin-left:auto}
+@media (max-width:820px){
+  thead{display:none}
+  table,tbody,tr,td{display:block;width:100%}
+  tbody tr{padding:10px 12px;border-left:4px solid transparent}
+  tr.r{border-left-color:var(--red)}tr.o{border-left-color:var(--amber)}tr.b{border-left-color:var(--blue)}tr.u{border-left-color:var(--gray)}
+  tr.r td:first-child,tr.o td:first-child,tr.b td:first-child,tr.u td:first-child{box-shadow:none}
+  tbody td{padding:2px 0;white-space:normal!important}
+  td.date,td.code,td.name{display:inline-block;width:auto;margin-right:10px}
+  h1{font-size:24px}
+}
+</style>
+<style>
+.art{max-width:820px}
+.art h2{color:var(--navy);font-size:20px;margin:28px 0 10px}
+.card{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:8px;padding:12px 18px;margin:10px 0}
+.card.g{border-left-color:var(--amber)} .card.x{border-left-color:var(--gray)}
+.card h3{margin:0 0 4px;font-size:16px;color:var(--navy)}
+.card p{margin:4px 0;font-size:14.5px}
+.lv{font-size:12px;border-radius:4px;padding:1px 8px;margin-right:8px;white-space:nowrap;background:#e8f0fb;color:var(--blue)}
+.g .lv{background:#fff6e8;color:#9a5b12} .x .lv{background:#efeaf6;color:var(--gray)}
+.art a{color:#1d4f91} .src{font-size:13.5px;padding-left:20px}
+</style>
+</head>
+<body>
+<div class="wrap art">
+<div class="brand"><svg width="52" height="52" viewBox="0 0 64 64" fill="none" stroke="#14233f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" role="img" aria-label="駭了沒 LOGO：貼著 OK 繃的盾牌"><path d="M32 6 54 14v16c0 14-9 23-22 28C19 53 10 44 10 30V14z"/><g transform="rotate(-35 32 32)"><rect x="17" y="26" width="30" height="12" rx="6" fill="#fff6e8" stroke="#b8782a"/><circle cx="29" cy="32" r="1" fill="#b8782a" stroke="none"/><circle cx="32" cy="32" r="1" fill="#b8782a" stroke="none"/><circle cx="35" cy="32" r="1" fill="#b8782a" stroke="none"/></g></svg><div><h1>駭了沒</h1><div class="tag"><a href="/">← 回資安事件追蹤表</a></div></div></div>
+<div class="meta" style="margin-top:18px"><b style="font-size:22px;color:var(--navy)">iMessage 詐騙為什麼突然變多？</b><br>專題分析｜資料截至 2026/12/30｜「官方說法」與「本站推測」分開標示</div>
+
+<h2>現況</h2>
+<ul>
+<li>11 月簡訊類詐騙受理 178 件，較 10 月增加逾 3 倍；其中 iMessage 39 件（21.9%）<a href="https://www.cna.com.tw/news/asoc/202612230170.aspx" target="_blank" rel="noopener noreferrer">[2]</a>，但占當月財損 34% <a href="https://udn.com/news/story/124490/9958900" target="_blank" rel="noopener noreferrer">[4]</a>。</li>
+<li>12 月中起，假冒業者客服簡訊詐騙平均每日報案逾 50 件 <a href="https://www.cna.com.tw/news/asoc/202612290261.aspx" target="_blank" rel="noopener noreferrer">[1]</a>。</li>
+<li>發送門號逾 75% 為東南亞國碼，越南（+84）近半 <a href="https://www.cna.com.tw/news/asoc/202612290261.aspx" target="_blank" rel="noopener noreferrer">[1]</a>。</li>
+<li>冒用對象以 Apple 最多，另有電商、服飾、交通運輸，近日擴及電子支付 <a href="https://www.cna.com.tw/news/asoc/202612290261.aspx" target="_blank" rel="noopener noreferrer">[1]</a>。</li>
+</ul>
+<h2>可能原因</h2>
+<div class="card "><h3><span class="lv">官方說法</span>一、電信端攔不到</h3><p>iMessage 走網路傳送，不經電信業者的簡訊中心，現有的詐騙簡訊攔截與關鍵字過濾難以作用 <a href="https://www.ey.gov.tw/Page/88F151FFCE5C741E/fff62d59-c421-4937-b309-689ddb6cc7b3" target="_blank" rel="noopener noreferrer">[3]</a>。</p></div>
+<div class="card "><h3><span class="lv">官方說法</span>二、帳號取得容易、外觀像官方</h3><p>詐團使用臨時申請的 Apple 帳號，或含「apple」「support」字樣的 Email 發送 <a href="https://www.ey.gov.tw/Page/88F151FFCE5C741E/fff62d59-c421-4937-b309-689ddb6cc7b3" target="_blank" rel="noopener noreferrer">[3]</a>，也使用境外門號 <a href="https://www.cna.com.tw/news/asoc/202612290261.aspx" target="_blank" rel="noopener noreferrer">[1]</a>。</p></div>
+<div class="card "><h3><span class="lv">官方說法</span>三、個資外洩讓話術更可信</h3><p>警方研判網購後收到假客服訊息增加，主因是個資外洩；數發部 11 月統計十餘家企業及機構外洩約 800 萬筆 <a href="https://udn.com/news/story/124490/9958900" target="_blank" rel="noopener noreferrer">[4]</a>。大量發送的假 Apple 訊息則未必需要精準個資（本站推測）。</p></div>
+<div class="card g"><h3><span class="lv">本站推測</span>四、簡訊管制後的管道轉移</h3><p>電信業 2024 年 11 月起對含網址、電話的商業簡訊實施登錄查驗 <a href="https://www.cna.com.tw/news/afe/202411130257.aspx" target="_blank" rel="noopener noreferrer">[6]</a>，iMessage 不在其中。但時間相隔兩年，只能算背景條件，無法解釋今年 11 月的爆量。</p></div>
+<div class="card g"><h3><span class="lv">本站推測</span>五、不放連結，改要人加 LINE</h3><p>訊息以高額扣款製造恐慌，要求加假客服 LINE，再引導操作網銀或無卡提款 <a href="https://www.ey.gov.tw/Page/88F151FFCE5C741E/fff62d59-c421-4937-b309-689ddb6cc7b3" target="_blank" rel="noopener noreferrer">[3]</a>。比起惡意連結，這種寫法可能更難被自動偵測。</p></div>
+<div class="card g"><h3><span class="lv">本站推測</span>六、題材正好搭上消費時機</h3><p>11 月起正值購物檔期，訊息中出現「訂購 iPhone 18 Pro Max」、蝦皮訂單盜刷等內容 <a href="https://udn.com/news/story/7238/9952182" target="_blank" rel="noopener noreferrer">[5]</a>，收件人較容易當真。</p></div>
+<h2>不宜直接歸因</h2>
+<div class="card x"><h3><span class="lv">無證據</span>MyData 戶籍資料外洩</h3><p>數發部表示外流資料不含手機號碼、Email 或通訊軟體帳號 <a href="https://www.cna.com.tw/news/afe/202612290251.aspx" target="_blank" rel="noopener noreferrer">[7]</a>，無法直接拿來發 iMessage。</p></div>
+<div class="card x"><h3><span class="lv">未查明</span>爆發的直接導火線</h3><p>目前查到的公開資料沒有指出是哪一批名單、哪個集團或哪套工具造成這波升溫。</p></div>
+<p>台灣並非個案：新加坡警方 2026 年 8 月也通報 iMessage 詐騙激增，6 月以來阻斷逾 3 萬個相關帳號 <a href="https://www.police.gov.sg/media-hub/news/2026/08/20260820_police_advisory_on_exploitation_of_apple_imessage_by_scammers" target="_blank" rel="noopener noreferrer">[8]</a>。</p>
+<h2>怎麼防</h2>
+<ul>
+<li>用不到 iMessage：「設定」→「App」→「訊息」關閉，一般簡訊照常收 <a href="https://www.cna.com.tw/news/asoc/202612290261.aspx" target="_blank" rel="noopener noreferrer">[1]</a>。</li>
+<li>不加訊息裡的 LINE、不點連結、不依指示轉帳或無卡提款 <a href="https://www.ey.gov.tw/Page/88F151FFCE5C741E/fff62d59-c421-4937-b309-689ddb6cc7b3" target="_blank" rel="noopener noreferrer">[3]</a>。</li>
+<li>扣款通知自行開官方 App 或打卡片背面電話查證；可撥 165 <a href="https://www.cna.com.tw/news/asoc/202612290261.aspx" target="_blank" rel="noopener noreferrer">[1]</a><a href="https://udn.com/news/story/7238/9952182" target="_blank" rel="noopener noreferrer">[5]</a>。</li>
+</ul>
+<h2>資料來源</h2>
+<ol class="src"><li><a href="https://www.cna.com.tw/news/asoc/202612290261.aspx" target="_blank" rel="noopener noreferrer">中央社 12/29：刑事局公布 iMessage 詐騙分析</a></li><li><a href="https://www.cna.com.tw/news/asoc/202612230170.aspx" target="_blank" rel="noopener noreferrer">中央社 12/23：11 月簡訊詐騙統計</a></li><li><a href="https://www.ey.gov.tw/Page/88F151FFCE5C741E/fff62d59-c421-4937-b309-689ddb6cc7b3" target="_blank" rel="noopener noreferrer">行政院打詐中心：呼籲 Apple 強化防詐</a></li><li><a href="https://udn.com/news/story/124490/9958900" target="_blank" rel="noopener noreferrer">聯合新聞網：iMessage 難攔截、財損偏高</a></li><li><a href="https://udn.com/news/story/7238/9952182" target="_blank" rel="noopener noreferrer">聯合新聞網：常見詐騙訊息內容</a></li><li><a href="https://www.cna.com.tw/news/afe/202411130257.aspx" target="_blank" rel="noopener noreferrer">中央社 2024/11：商業簡訊白名單制</a></li><li><a href="https://www.cna.com.tw/news/afe/202612290251.aspx" target="_blank" rel="noopener noreferrer">中央社 12/29：MyData 資安事件</a></li><li><a href="https://www.police.gov.sg/media-hub/news/2026/08/20260820_police_advisory_on_exploitation_of_apple_imessage_by_scammers" target="_blank" rel="noopener noreferrer">新加坡警察部隊 2026/08：iMessage 詐騙警示</a></li></ol>
+<footer><p>聯絡信箱：<a href="mailto:contact@it-threats.sryze.cc">contact@it-threats.sryze.cc</a></p></footer>
+</div>
+</body>
+</html>
