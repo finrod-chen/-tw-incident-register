@@ -1,6 +1,21 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-30",
  "rows": [
+  {
+   "d": "12/29",
+   "c": "—",
+   "n": "MyData",
+   "s": "據報導，MyData 近 46 萬戶戶籍資料疑外洩，多次資安檢測未能發現弱點，數發部將強化 API 安全。",
+   "st": "待釐清",
+   "k": "r",
+   "v": [
+    {
+     "l": "iThome",
+     "u": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9OclM1UGFSbnN3Y3FsRmExT2RNV3QxRTBQQ3BudERjaEpPZmNMdFdjTW1oV2tqNnA0YWR4clA1WVlzZEY5dlRLOEphN04zdw?oc=5"
+    }
+   ],
+   "note": "自動蒐集草稿，已由人工核准收錄；原文內容尚待回查"
+  },
   {
    "d": "12/25",
    "c": "—",
